@@ -16,16 +16,10 @@ export default function Home() {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()";
   const scrambleIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  const [scrollY, setScrollY] = useState(0);
   const [visibleItems, setVisibleItems] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setTimeout(() => setIsLoaded(true), 100);
-
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -57,13 +51,11 @@ export default function Home() {
       return () => {
         window.removeEventListener("mousemove", handleMouseMove);
         window.removeEventListener("mouseover", handleMouseOver);
-        window.removeEventListener("scroll", handleScroll);
         observer.disconnect();
       };
     }
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
       observer.disconnect();
     };
   }, []);
@@ -146,6 +138,9 @@ export default function Home() {
         <a href="#experience" onClick={(e) => scrollToSection(e, 'experience')} className="font-archivo uppercase text-gaude-black text-sm md:text-xl px-6 md:px-8 py-3 md:py-4 hover:bg-gaude-purple transition-colors cursor-pointer border-b-2 border-gaude-black">Experience</a>
         <a href="#about" onClick={(e) => scrollToSection(e, 'about')} className="font-archivo uppercase text-gaude-black text-sm md:text-xl px-6 md:px-8 py-3 md:py-4 hover:bg-gaude-pink transition-colors cursor-pointer border-b-2 border-gaude-black">About</a>
         <a href="#skills" onClick={(e) => scrollToSection(e, 'skills')} className="font-archivo uppercase text-gaude-black text-sm md:text-xl px-6 md:px-8 py-3 md:py-4 hover:bg-gaude-green transition-colors cursor-pointer border-b-2 border-gaude-black">Skills</a>
+        <a href="#wins" onClick={(e) => scrollToSection(e, 'wins')} className="font-archivo uppercase text-gaude-black text-sm md:text-xl px-6 md:px-8 py-3 md:py-4 hover:bg-gaude-orange hover:text-white transition-colors cursor-pointer border-b-2 border-gaude-black">Wins</a>
+        <a href="#projects" onClick={(e) => scrollToSection(e, 'projects')} className="font-archivo uppercase text-gaude-black text-sm md:text-xl px-6 md:px-8 py-3 md:py-4 hover:bg-gaude-pink transition-colors cursor-pointer border-b-2 border-gaude-black">Projects</a>
+        <a href="#explore" onClick={(e) => scrollToSection(e, 'explore')} className="font-archivo uppercase text-gaude-black text-sm md:text-xl px-6 md:px-8 py-3 md:py-4 hover:bg-gaude-orange hover:text-white transition-colors cursor-pointer border-b-2 border-gaude-black">Explore</a>
         <a href="#academics" onClick={(e) => scrollToSection(e, 'academics')} className="font-archivo uppercase text-gaude-black text-sm md:text-xl px-6 md:px-8 py-3 md:py-4 hover:bg-[#c3a4f6] transition-colors cursor-pointer border-b-2 border-gaude-black">Academics</a>
         <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="font-archivo uppercase text-gaude-black text-sm md:text-xl px-6 md:px-8 py-3 md:py-4 hover:bg-gaude-orange hover:text-white transition-colors cursor-pointer border-b-2 border-gaude-black">Contact</a>
         <a href="/beyond" className="font-archivo uppercase text-gaude-black text-sm md:text-xl px-6 md:px-8 py-4 bg-gaude-purple/20 hover:bg-gaude-black hover:text-white transition-colors cursor-pointer flex justify-between items-center gap-8">Beyond Classroom <span>↗</span></a>
@@ -156,31 +151,16 @@ export default function Home() {
         <section id="hero" className="sticky top-0 h-[100svh] w-full bg-gaude-orange flex flex-col items-center p-0 z-10 overflow-hidden relative">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/20 via-transparent to-transparent pointer-events-none"></div>
 
-          <header className="w-full border-b-4 border-gaude-black bg-white/10 backdrop-blur-md text-gaude-black font-inter text-sm md:text-xl font-black mt-0 overflow-hidden py-3 shadow-[0_4px_30px_rgba(0,0,0,0.1)] relative z-20">
-            <div className="flex whitespace-nowrap will-change-transform ease-out transition-transform duration-100" style={{ transform: `translateX(${-scrollY * 1.5}px)` }}>
-              <div className="flex gap-16 px-8 items-center uppercase tracking-widest animate-marquee min-w-max">
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-                <span>{"-> Deepika's Portfolio"}</span>
-              </div>
-            </div>
-          </header>
 
-          <div className="flex-1 w-full flex items-center justify-center pb-12 relative z-10">
+          <div className="flex-1 w-full flex flex-col items-center justify-center pb-12 relative z-10 px-6">
             <h1 onMouseEnter={handleScrambleStart}
-                className="font-syne text-[clamp(6rem,18vw,26rem)] leading-none tracking-tighter drop-shadow-2xl select-none 
+                className="font-syne text-[clamp(6rem,18vw,26rem)] leading-none tracking-tighter drop-shadow-2xl select-none
                          bg-clip-text text-transparent bg-[linear-gradient(to_right,#ffffff,#ffedcc,#ffffff)] bg-[length:200%_auto] animate-[gradient-x_4s_linear_infinite] cursor-crosshair">
               {scrambleText}
             </h1>
+            <a href="mailto:hello@dpka.fyi?subject=Hi%20Deepika&body=Hi%20Deepika%2C%0A%0AI%20saw%20your%20portfolio%20and%20wanted%20to%20connect." className="mt-6 font-inter text-sm font-bold bg-gaude-black text-white px-5 py-2.5 rounded-full hover:bg-white hover:text-gaude-black transition-colors">
+              Say Hi →
+            </a>
           </div>
         </section>
 
@@ -192,7 +172,7 @@ export default function Home() {
               <div
                 onClick={() => setActiveCard(1)}
                 className="relative bg-white p-6 md:p-8 rotate-[-2deg] shadow-2xl border border-neutral-200 transition-all duration-500 hover:scale-[1.02] hover:rotate-[-1deg] cursor-pointer h-full border-b-[6px] border-r-[6px] border-gaude-black">
-                <button onClick={(e) => { e.stopPropagation(); router.push('/beyond#experience'); }} className="absolute top-4 right-4 md:top-6 md:right-6 font-archivo text-[10px] md:text-xs font-black uppercase tracking-widest text-white bg-gaude-black px-3 py-2 hover:bg-gaude-orange transition-colors border-2 border-transparent hover:border-gaude-black shadow-[2px_2px_0_0_#0a0a0a] hover:shadow-none hover:translate-y-1 hover:translate-x-1 outline-none">View More ↗</button>
+                <button onClick={(e) => { e.stopPropagation(); router.push('/beyond/experience'); }} className="absolute top-4 right-4 md:top-6 md:right-6 font-archivo text-[10px] md:text-xs font-black uppercase tracking-widest text-white bg-gaude-black px-3 py-2 hover:bg-gaude-orange transition-colors border-2 border-transparent hover:border-gaude-black shadow-[2px_2px_0_0_#0a0a0a] hover:shadow-none hover:translate-y-1 hover:translate-x-1 outline-none">View More ↗</button>
                 <h2 className="font-archivo text-4xl md:text-[3.5rem] leading-[0.8] text-gaude-black tracking-tighter uppercase pr-20">
                   Backend<br />Intern
                 </h2>
@@ -202,7 +182,7 @@ export default function Home() {
                 <div className="mt-4 text-[10px] md:text-[11px] lg:text-xs text-gaude-black font-inter leading-relaxed max-w-[95%] space-y-3">
                   <p className="font-bold underline underline-offset-2 decoration-gaude-orange">I work on real production systems — not practice projects.</p>
                   <p>Writing and debugging backend code used by actual users, fixing issues that break flows, and making systems more reliable day by day. From handling API failures to resolving OS-level errors, I’ve worked on problems where the impact is immediate and visible.</p>
-                  <p>Along the way, I didn't just stick to backend — I pushed into full-stack, learning React Native and Flutter to understand how products come together end-to-end.</p>
+                  <p>Along the way, I didn&apos;t just stick to backend — I pushed into full-stack, learning React Native and Flutter to understand how products come together end-to-end.</p>
                   <p className="font-bold font-syne text-sm md:text-base text-gaude-orange uppercase pt-2">Now, I don’t just build parts of a system — I understand the whole product.</p>
                 </div>
               </div>
@@ -212,7 +192,7 @@ export default function Home() {
               <div
                 onClick={() => setActiveCard(2)}
                 className="relative bg-gaude-purple p-6 md:p-8 rotate-[3deg] shadow-[0_20px_50px_rgba(195,164,246,0.3)] transition-all duration-500 hover:scale-[1.02] hover:rotate-[1deg] cursor-pointer h-full border-b-[6px] border-r-[6px] border-gaude-black">
-                <button onClick={(e) => { e.stopPropagation(); router.push('/beyond#editco'); }} className="absolute top-4 right-4 md:top-6 md:right-6 font-archivo text-[10px] md:text-xs font-black uppercase tracking-widest text-gaude-black bg-white px-3 py-2 hover:bg-gaude-black hover:text-white transition-colors border-2 border-gaude-black shadow-[2px_2px_0_0_#0a0a0a] hover:shadow-none hover:translate-y-1 hover:translate-x-1 outline-none">View More ↗</button>
+                <button onClick={(e) => { e.stopPropagation(); router.push('/beyond/editco'); }} className="absolute top-4 right-4 md:top-6 md:right-6 font-archivo text-[10px] md:text-xs font-black uppercase tracking-widest text-gaude-black bg-white px-3 py-2 hover:bg-gaude-black hover:text-white transition-colors border-2 border-gaude-black shadow-[2px_2px_0_0_#0a0a0a] hover:shadow-none hover:translate-y-1 hover:translate-x-1 outline-none">View More ↗</button>
                 <h3 className="font-inter font-black text-3xl md:text-[3rem] text-gaude-black tracking-tighter mb-4 leading-none pr-20">
                   Co-Founder
                 </h3>
@@ -238,20 +218,48 @@ export default function Home() {
               <div
                 onClick={() => setActiveCard(3)}
                 className="relative bg-gaude-orange p-6 md:p-8 rotate-[-1deg] shadow-[0_20px_50px_rgba(255,78,0,0.3)] transition-all duration-500 hover:scale-[1.02] hover:rotate-0 cursor-pointer h-full border-b-[6px] border-r-[6px] border-white">
-                <button onClick={(e) => { e.stopPropagation(); router.push('/beyond#experience'); }} className="absolute top-4 right-4 md:top-6 md:right-6 font-archivo text-[10px] md:text-xs font-black uppercase tracking-widest text-gaude-orange bg-white px-3 py-2 hover:bg-gaude-black hover:text-white transition-colors border-2 border-white shadow-[2px_2px_0_0_#ffffff] hover:shadow-none hover:translate-y-1 hover:translate-x-1 outline-none">View More ↗</button>
+                <button onClick={(e) => { e.stopPropagation(); router.push('/beyond/club'); }} className="absolute top-4 right-4 md:top-6 md:right-6 font-archivo text-[10px] md:text-xs font-black uppercase tracking-widest text-gaude-orange bg-white px-3 py-2 hover:bg-gaude-black hover:text-white transition-colors border-2 border-white shadow-[2px_2px_0_0_#ffffff] hover:shadow-none hover:translate-y-1 hover:translate-x-1 outline-none">View More ↗</button>
                 <div className="flex justify-between items-end font-inter text-[10px] md:text-xs font-bold text-white uppercase mb-5 border-b border-white/30 pb-2 pr-20">
-                  <span className="text-sm md:text-base">Social Media<br />Manager</span>
+                  <span className="text-sm md:text-base">President<br />GenAI Club</span>
                   <span>#Community</span>
                 </div>
                 <div className="text-[10px] md:text-[11px] lg:text-xs text-white/90 font-inter leading-relaxed mb-6 space-y-3">
-                  <p className="font-bold text-sm text-white">Handled the voice and presence of a growing tech community.</p>
-                  <p>Managed social media, planned content, and made sure the club actually reached people — not just posted.</p>
+                  <p className="font-bold text-sm text-white">Now President of the GenAI Club — I lead the community I once ran social for.</p>
+                  <p>Started with social media and content, now leading the club: events, workshops, hackathons and how it shows up outside campus.</p>
                   <p>Organized hackathons and workshops, built projects, and taught students — breaking down complex tech into something people can actually understand and use.</p>
                   <p className="font-bold font-syne text-sm md:text-base bg-white text-gaude-orange inline-block p-1 px-2 mt-2 uppercase shadow-sm">Not just managing — building impact.</p>
                 </div>
                 <h3 className="font-syne text-4xl md:text-5xl leading-none text-white tracking-tighter mt-4">
                   GenAI<br />Club
                 </h3>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="wins" className="relative w-full bg-gaude-black py-20 md:py-28 px-6 md:px-12 z-[22] border-y-4 border-gaude-black">
+          <div className="w-full max-w-6xl mx-auto">
+            <p className="font-inter text-xs font-black uppercase tracking-[0.25em] text-gaude-orange mb-3">Headline Wins</p>
+            <h2 className="font-archivo text-4xl md:text-6xl text-white uppercase tracking-tighter leading-[0.85] mb-4">Recognized beyond<br />the classroom.</h2>
+            <p className="font-inter text-white/60 max-w-2xl mb-12">Summits and national buildathons from the last year — each one backed by a public post.</p>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div id="slam-win-1" className={`bg-gaude-orange border-4 border-white p-6 md:p-8 shadow-[8px_8px_0_0_#ffffff] ${getSlamClass('slam-win-1', 'hover:-translate-y-2 hover:shadow-[12px_12px_0_0_#ffffff]', 'rotate-[-3deg]')}`}>
+                <span className="font-syne text-xs font-black uppercase bg-gaude-black text-white px-2 py-1 inline-block">Summit</span>
+                <h3 className="font-archivo text-2xl md:text-3xl text-gaude-black uppercase leading-[0.9] mt-4">Mumbai Tech Week &apos;25</h3>
+                <p className="font-inter text-sm font-bold text-gaude-black/80 leading-relaxed mt-3">Pitched to the IT Minister. Engaged directly with founders and leaders from OYO, Meta, AWS and Essential AI.</p>
+                <a href="https://www.linkedin.com/posts/deepika-mundla_mumbaitechweek-genaiclub-niatindia-activity-7317550310082625549-s0yV" target="_blank" rel="noopener noreferrer" className="inline-block mt-5 bg-gaude-black text-white font-inter text-xs font-black uppercase px-4 py-2 border-2 border-white hover:bg-white hover:text-gaude-black transition-colors">View Post ↗</a>
+              </div>
+              <div id="slam-win-2" className={`bg-gaude-purple border-4 border-white p-6 md:p-8 shadow-[8px_8px_0_0_#ffffff] ${getSlamClass('slam-win-2', 'hover:-translate-y-2 hover:shadow-[12px_12px_0_0_#ffffff]', 'rotate-[2deg]')}`} style={{transitionDelay: '100ms'}}>
+                <span className="font-syne text-xs font-black uppercase bg-white text-gaude-black px-2 py-1 inline-block border-2 border-gaude-black">Top 15</span>
+                <h3 className="font-archivo text-2xl md:text-3xl text-gaude-black uppercase leading-[0.9] mt-4">AI Impact Summit &apos;26</h3>
+                <p className="font-inter text-sm font-bold text-gaude-black/80 leading-relaxed mt-3">Selected for a national-level OpenAI hackathon, with global AI discussions alongside NVIDIA and Meta.</p>
+                <a href="https://www.linkedin.com/posts/deepika-mundla_indiaaiimpactsummit2026-aiforall-aiimpactsummit-activity-7430545863195705344-gCsf" target="_blank" rel="noopener noreferrer" className="inline-block mt-5 bg-gaude-black text-white font-inter text-xs font-black uppercase px-4 py-2 border-2 border-white hover:bg-white hover:text-gaude-black transition-colors">Summit ↗</a>
+              </div>
+              <div id="slam-win-3" className={`bg-[#36df93] border-4 border-white p-6 md:p-8 shadow-[8px_8px_0_0_#ffffff] ${getSlamClass('slam-win-3', 'hover:-translate-y-2 hover:shadow-[12px_12px_0_0_#ffffff]', 'rotate-[-2deg]')}`} style={{transitionDelay: '200ms'}}>
+                <span className="font-syne text-xs font-black uppercase bg-gaude-black text-white px-2 py-1 inline-block">Finalist</span>
+                <h3 className="font-archivo text-2xl md:text-3xl text-gaude-black uppercase leading-[0.9] mt-4">OpenAI Buildathon</h3>
+                <p className="font-inter text-sm font-bold text-gaude-black/80 leading-relaxed mt-3">Built ISMIGS and WeA at the OpenAI x NxtWave Buildathon — national finalist builds with Harsha Polina.</p>
+                <a href="https://www.linkedin.com/posts/deepika-mundla_openaiacademyxnxtwavebuildathon-openai-nxtwave-activity-7431360086393966593-v9PJ" target="_blank" rel="noopener noreferrer" className="inline-block mt-5 bg-gaude-black text-white font-inter text-xs font-black uppercase px-4 py-2 border-2 border-white hover:bg-white hover:text-gaude-black transition-colors">Hackathon ↗</a>
               </div>
             </div>
           </div>
@@ -439,6 +447,82 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="projects" className="relative w-full bg-white py-20 md:py-28 px-6 md:px-12 z-[42]">
+          <div className="w-full max-w-6xl mx-auto">
+            <p className="font-inter text-xs font-black uppercase tracking-[0.25em] text-gaude-orange mb-3">Selected Work</p>
+            <h2 className="font-archivo text-4xl md:text-6xl text-gaude-black uppercase tracking-tighter leading-[0.85] mb-4">Projects.</h2>
+            <p className="font-inter text-gaude-black/60 max-w-2xl mb-12">Product, automation and AI work — open a folder for the full story on Beyond.</p>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div id="slam-proj-1" className={`bg-gaude-orange border-4 border-gaude-black p-6 md:p-8 shadow-[8px_8px_0_0_#0a0a0a] ${getSlamClass('slam-proj-1', 'hover:-translate-y-2 hover:shadow-[12px_12px_0_0_#0a0a0a]', 'rotate-[-2deg]')}`}>
+                <span className="font-syne text-xs font-black uppercase bg-white text-gaude-black px-2 py-1 inline-block border-2 border-gaude-black">01 · Finalist Build</span>
+                <h3 className="font-archivo text-3xl md:text-4xl text-white uppercase leading-[0.9] mt-4 drop-shadow-[0_2px_0_#0a0a0a]">ISMIGS</h3>
+                <p className="font-inter text-sm font-bold text-white/90 leading-relaxed mt-3">State governance intelligence — macro, agri, energy and industrial data turned into decision-ready insights. Built with Harsha Polina.</p>
+                <div className="flex flex-wrap gap-2 mt-4">{["AI Analytics", "Data Intelligence", "Full-Stack"].map(s => (<span key={s} className="px-3 py-1 bg-gaude-black text-white font-inter text-xs font-black uppercase">{s}</span>))}</div>
+                <button onClick={() => router.push('/beyond/hackathons')} className="mt-6 bg-white text-gaude-black font-archivo text-xs font-black uppercase px-4 py-2 border-2 border-gaude-black shadow-[3px_3px_0_0_#0a0a0a] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all cursor-pointer">Open Case Study ↗</button>
+              </div>
+              <div id="slam-proj-2" className={`bg-gaude-black border-4 border-gaude-black p-6 md:p-8 shadow-[8px_8px_0_0_#ff4e00] ${getSlamClass('slam-proj-2', 'hover:-translate-y-2', 'rotate-[2deg]')}`} style={{transitionDelay: '100ms'}}>
+                <span className="font-syne text-xs font-black uppercase bg-gaude-orange text-white px-2 py-1 inline-block">02 · Finalist Build</span>
+                <h3 className="font-archivo text-3xl md:text-4xl text-white uppercase leading-[0.9] mt-4">WeA — AI Automation Suite</h3>
+                <p className="font-inter text-sm font-bold text-white/70 leading-relaxed mt-3">Automation platform for freelancers and agencies — n8n plus AI for outreach, invoicing, operations and AI-generated content.</p>
+                <div className="flex flex-wrap gap-2 mt-4">{["n8n", "AI Agents", "Automation"].map(s => (<span key={s} className="px-3 py-1 bg-white text-gaude-black font-inter text-xs font-black uppercase">{s}</span>))}</div>
+                <button onClick={() => router.push('/beyond/hackathons')} className="mt-6 bg-gaude-orange text-white font-archivo text-xs font-black uppercase px-4 py-2 border-2 border-white hover:bg-white hover:text-gaude-black transition-colors cursor-pointer">Open Case Study ↗</button>
+              </div>
+              <div id="slam-proj-3" className={`bg-gaude-purple border-4 border-gaude-black p-6 md:p-8 shadow-[8px_8px_0_0_#0a0a0a] ${getSlamClass('slam-proj-3', 'hover:-translate-y-2 hover:shadow-[12px_12px_0_0_#0a0a0a]', 'rotate-[1deg]')}`} style={{transitionDelay: '150ms'}}>
+                <span className="font-syne text-xs font-black uppercase bg-gaude-black text-white px-2 py-1 inline-block">03 · Editco Media</span>
+                <h3 className="font-archivo text-3xl md:text-4xl text-gaude-black uppercase leading-[0.9] mt-4">Client Sites + Apps</h3>
+                <p className="font-inter text-sm font-bold text-gaude-black/80 leading-relaxed mt-3">WordPress and custom websites, Flutter and React Native apps, and automation workflows that streamline real businesses.</p>
+                <div className="flex flex-wrap gap-2 mt-4">{["WordPress", "Flutter", "React Native"].map(s => (<span key={s} className="px-3 py-1 bg-gaude-black text-white font-inter text-xs font-black uppercase">{s}</span>))}</div>
+                <button onClick={() => router.push('/beyond/editco')} className="mt-6 bg-white text-gaude-black font-archivo text-xs font-black uppercase px-4 py-2 border-2 border-gaude-black shadow-[3px_3px_0_0_#0a0a0a] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all cursor-pointer">Open Case Study ↗</button>
+              </div>
+              <div id="slam-proj-4" className={`bg-[#ffa5d8] border-4 border-gaude-black p-6 md:p-8 shadow-[8px_8px_0_0_#0a0a0a] ${getSlamClass('slam-proj-4', 'hover:-translate-y-2 hover:shadow-[12px_12px_0_0_#0a0a0a]', 'rotate-[-1deg]')}`} style={{transitionDelay: '200ms'}}>
+                <span className="font-syne text-xs font-black uppercase bg-white text-gaude-black px-2 py-1 inline-block border-2 border-gaude-black">04 · GenAI</span>
+                <h3 className="font-archivo text-3xl md:text-4xl text-gaude-black uppercase leading-[0.9] mt-4">RAG + GenAI Apps</h3>
+                <p className="font-inter text-sm font-bold text-gaude-black/80 leading-relaxed mt-3">AI that actually solves problems — retrieval apps and Gemini-powered builds, not demos that break on real data.</p>
+                <div className="flex flex-wrap gap-2 mt-4">{["LangChain", "ChromaDB", "Gemini APIs"].map(s => (<span key={s} className="px-3 py-1 bg-gaude-black text-white font-inter text-xs font-black uppercase">{s}</span>))}</div>
+                <a href="https://github.com/dpka2206/Quantum_physics_RAG" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 bg-gaude-black text-white font-archivo text-xs font-black uppercase px-4 py-2 border-2 border-white hover:bg-white hover:text-gaude-black transition-colors cursor-pointer">View on GitHub ↗</a>
+              </div>
+            </div>
+
+            <div id="slam-status" className={`mt-10 bg-gaude-black border-4 border-gaude-black p-6 md:p-10 shadow-[8px_8px_0_0_#ff4e00] grid md:grid-cols-[1fr_auto] gap-8 items-center ${getSlamClass('slam-status', 'hover:-translate-y-1', 'rotate-[0deg]')}`}>
+              <div>
+                <p className="font-inter text-xs font-black uppercase tracking-[0.25em] text-gaude-orange mb-2">Current Status · Live From GitHub</p>
+                <a href="https://github.com/dpka2206" target="_blank" rel="noopener noreferrer" className="font-syne text-3xl md:text-4xl font-black text-white hover:text-gaude-orange transition-colors">@dpka2206 ↗</a>
+                <div className="flex flex-col sm:flex-row gap-3 mt-5 font-inter text-sm font-bold text-white/80">
+                  <span className="border-2 border-white/30 px-3 py-2">Building: Backend + AI Automation</span>
+                  <span className="border-2 border-white/30 px-3 py-2">President: GenAI Club, NIAT</span>
+                  <span className="border-2 border-white/30 px-3 py-2">Exploring: RAG + System Design</span>
+                </div>
+              </div>
+              <p className="font-archivo text-3xl md:text-5xl text-white uppercase leading-[0.85] md:text-right">Still building.<br /><span className="text-gaude-orange">Still shipping.</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="explore" className="relative w-full bg-gaude-black py-20 md:py-24 px-6 md:px-12 z-[43] border-y-4 border-gaude-black">
+          <div className="w-full max-w-6xl mx-auto">
+            <p className="font-inter text-xs font-black uppercase tracking-[0.25em] text-gaude-orange mb-3">Start Here</p>
+            <h2 className="font-archivo text-4xl md:text-6xl text-white uppercase tracking-tighter leading-[0.85] mb-4">Explore the<br />full story.</h2>
+            <p className="font-inter text-white/60 max-w-2xl mb-10">The home page is the gist. Everything below is one click away — no hidden pages.</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[
+                { label: "Summits & Hackathons", desc: "Mumbai Tech Week, AI Summit, OpenAI Buildathon.", href: "/beyond/hackathons", bg: "bg-gaude-orange text-gaude-black" },
+                { label: "Building Editco Media", desc: "Client work, BuildTrack and press coverage.", href: "/beyond/editco", bg: "bg-gaude-purple text-gaude-black" },
+                { label: "Production Experience", desc: "Backend Intern at NxtWave, in detail.", href: "/beyond/experience", bg: "bg-white text-gaude-black" },
+                { label: "GenAI Club — President", desc: "Events, Teach AI for Impact and pictures.", href: "/beyond/club", bg: "bg-gaude-pink text-gaude-black" },
+                { label: "BuildTrack", desc: "AI construction platform. 1st place, national press.", href: "/projects/buildtrack", bg: "bg-[#36df93] text-gaude-black" },
+                { label: "All Editco Projects", desc: "Hazel India, Dentin and more case studies.", href: "/beyond/editco", bg: "bg-gaude-black text-white border-2 border-white" },
+              ].map((item) => (
+                <button key={item.label} onClick={() => router.push(item.href)} className={`${item.bg} border-4 border-white shadow-[6px_6px_0_0_#ffffff] p-6 text-left hover:-translate-y-1 hover:shadow-[10px_10px_0_0_#ffffff] transition-all cursor-pointer`}>
+                  <span className="font-archivo text-xl md:text-2xl uppercase leading-[0.95] block">{item.label}</span>
+                  <span className="font-inter text-sm font-bold opacity-75 block mt-2 leading-relaxed">{item.desc}</span>
+                  <span className="font-archivo text-xs font-black uppercase inline-block mt-4 underline underline-offset-4">Open →</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
         <section id="academics" className="relative w-full bg-gaude-black flex flex-col py-24 md:py-32 px-6 md:px-12 z-[45] border-y-4 border-gaude-black text-white">
           <div className="w-full max-w-6xl mx-auto flex flex-col">
 
@@ -517,10 +601,10 @@ export default function Home() {
             </div>
 
             <div className="lg:w-1/2 flex flex-col gap-4 w-full md:max-w-md">
-              <a href="mailto:deepikamundla54@gmail.com" className="group bg-white border-2 border-gaude-black px-6 md:px-8 py-5 md:py-6 flex items-center justify-between shadow-[4px_4px_0_0_#0a0a0a] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[8px_8px_0_0_#0a0a0a] transition-all">
+              <a href="mailto:hello@dpka.fyi" className="group bg-white border-2 border-gaude-black px-6 md:px-8 py-5 md:py-6 flex items-center justify-between shadow-[4px_4px_0_0_#0a0a0a] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[8px_8px_0_0_#0a0a0a] transition-all">
                 <div className="flex flex-col overflow-hidden mr-4">
                   <span className="font-inter text-xs font-bold text-gaude-black/50 uppercase tracking-widest mb-0.5">Email</span>
-                  <span className="font-syne text-lg md:text-xl font-bold text-gaude-black truncate">deepikamundla54@gmail.com</span>
+                  <span className="font-syne text-lg md:text-xl font-bold text-gaude-black truncate">hello@dpka.fyi</span>
                 </div>
                 <span className="font-archivo text-xl text-gaude-black group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform flex-shrink-0">↗</span>
               </a>
